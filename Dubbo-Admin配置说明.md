@@ -1,3 +1,4 @@
+[English Version](https://github.com/apache/incubator-dubbo-ops/wiki/Dubbo-Admin-configuration)
 `application.properties`配置项说明    
 * dubbo.configcenter
   * 推荐使用，配置中心地址，比如`dubbo.configcenter="zookeeper://127.0.0.1:2181"`
