@@ -1,9 +1,9 @@
 `application.properties`配置项说明    
 * dubbo.configcenter
-  * 推荐使用，配置中心地址，比如dubbo.configcenter="zookeeper://127.0.0.1:2181"
+  * 推荐使用，配置中心地址，比如`dubbo.configcenter="zookeeper://127.0.0.1:2181"`
   * 需要在配置中心中，配置注册中心和元数据中心地址配置格式如下：
   * zookeeper
-    * path: /dubbo/config/dubbo/dubbo.properties
+    * path: `/dubbo/config/dubbo/dubbo.properties`
     * content: 
       ```properties
       dubbo.registry.address=zookeeper://127.0.0.1:2181
