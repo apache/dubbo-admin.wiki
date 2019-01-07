@@ -8,7 +8,7 @@
     * content: 
       ```properties
       dubbo.registry.address=zookeeper://127.0.0.1:2181
-      dubbo.metadataReport.address=zookeeper://127.0.0.1:2181
+      dubbo.metadata-report.address=zookeeper://127.0.0.1:2181
       ```
 * dubbo.registry.address 
   * 不推荐使用，老版本的配置中心地址，比如：`dubbo.registry.address="zookeeper://127.0.0.1:2181"`
