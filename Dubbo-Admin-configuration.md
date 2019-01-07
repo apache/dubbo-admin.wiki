@@ -8,7 +8,7 @@ configurations in `application.properties`
     * content: 
     ```properties
     dubbo.registry.address=zookeeper://127.0.0.1:2181
-    dubbo.metadataReport.address=zookeeper://127.0.0.1:2181
+    dubbo.metadata-report.address=zookeeper://127.0.0.1:2181
     ```
  * dubbo.registry.address
    * not recommanded, the address of registry center: `dubbo.registry.address="zookeeper://127.0.0.1:2181"`
