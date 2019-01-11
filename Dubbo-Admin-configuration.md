@@ -12,4 +12,4 @@ configurations in `application.properties`
     ```
  * dubbo.registry.address
    * not recommanded, the address of registry center: `dubbo.registry.address="zookeeper://127.0.0.1:2181"`
-   * if the configuration is used instead of `dubbo.configcenter`, Dubbo Admin will treat the address as registry center and configuration center, but the metadata center will not be actived, some feature like service test are unavailable
+   * if the configuration is applied instead of `dubbo.configcenter`, Dubbo Admin will treat the address as registry and configuration centers, in which case the metadata center will not be actived. Thus, some features, like service test, are unavailable
