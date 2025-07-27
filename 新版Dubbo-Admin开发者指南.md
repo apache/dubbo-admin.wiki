@@ -1,5 +1,8 @@
 # Console后端
 
+## Run in local
+developing......
+
 ## Resource的定义和更新
 1. 在[api](https://github.com/apache/dubbo-admin/tree/develop/api/mesh/v1alpha1)下定义/更新proto
 2. 使用[protoc](https://protobuf.dev/installation/)生成对应的pb.go文件
