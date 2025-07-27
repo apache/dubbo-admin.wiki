@@ -1,0 +1,30 @@
+# 整体架构
+<img alt="image" src="https://github.com/user-attachments/assets/9ab62c81-7fcd-48fa-bf27-1fb029c44b7e" />
+
+* Domain Model：Dubbo的领域模型，分为Application（应用），Service（服务），Instance（实例）以及ConditionRule等流量规则。
+* Handler&Service，符合Gin标准的web handler和service层
+* Manager：从上层来看：屏蔽数据存储层的差异，提供统一的CURD接口；对下层：读写分离，可以对多个store进行路由
+* Discovery：数据源的一部分，定位为RPC服务发现组件（即注册中心），可以获取RPC的相关信息，如Zookeeper，Nacos
+* Engine：数据源的一部分，定位为实例的运行基础设施，可以获取实例相关的运行信息，如Kubernetes，Docker
+* Store：key-value类型的数据存储，为每种Domain Model提供持久化的能力
+* Index：索引，为上层提供每种资源的索引
+
+# 领域模型
+在Dubbo Admin中，所有的领域模型均由proto来定义，经过且都是一种[`Resource`](https://github.com/apache/dubbo-admin/blob/develop/pkg/core/resource/model/resource.go)， Dubbo Admin中定义的`Resource`是符合Kubernetes Object标准的。
+> PS: 定义/更新领域模型请看[开发者指南](https://github.com/apache/dubbo-admin/wiki/%E6%96%B0%E7%89%88Dubbo-Admin%E5%BC%80%E5%8F%91%E8%80%85%E6%8C%87%E5%8D%97#resource%E7%9A%84%E5%AE%9A%E4%B9%89%E5%92%8C%E6%9B%B4%E6%96%B0)
+
+
+
+# 核心模块
+Dubbo 的核心模块包括 Discovery，Engine以及Store，这几个模块处于数据链路的最底层。这几个模块底层其实是由[client-go](https://github.com/kubernetes/client-go)构成的。
+Discovery 和 Engine从本质上来说其实都是一个list-watch模型。不同的是，Discovery watch的数据源一般是注册中心如zk，nacos等，而Engine watch的一般是应用运行引擎如kubernetes，docker compose， vm等。kubernetes中提供了[client-go](https://github.com/kubernetes/client-go)来抽象并实现了list watch这个机制：
+<img width="1200" height="630" alt="image" src="https://github.com/user-attachments/assets/5eab35d8-2e51-4b65-b594-f6c3fb2bb64f" />
+
+* Reflector： ListWatch k8s apiserver，监听指定类型的变更事件，将变更信息push 到 Delta FIFO队列中
+* Informer： 从 Delta FIFO 读出事件，调用Indexer，完成持久化，并分发事件
+* Indexer：内存索引&存储代理，依托KeyFunc维护索引，调用store的方法后需要更新索引
+* Store: 存储层，key-value类型的存储结构，client-go中已有memory实现
+
+我们可以将admin中的一些组件映射到上面这张图，Indexer和Store和上图中的组件的定位一模一样，从接口上来说，基本可以复用。而Discovery和Engine从定位上则包含了Reflector，Queue，Informer这几个组件，即包含了从指定数据源进行ListWatch，队列缓冲，事件分发，再调用Indexer完成持久化这一过程
+
+
