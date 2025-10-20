@@ -23,11 +23,12 @@
 
 ## 关键领域模型
 <img width="800" height="640" alt="image" src="https://github.com/user-attachments/assets/af1f6c07-fa0b-4f3a-b6a9-15eec71482f2" />
+
 Dubbo 的关键领域模型如上图所示，核心是Application(应用)，Instance(实例)，Service(服务)。此外，路由规则也在流量治理中发挥重要的作用。
+
 ## 原子资源和组合资源
-Dubbo Admin中的`Resource`从业务属性上来可以划分为原子资源和组合资源。原子资源对应的是discovery/engine侧watch到的资源，这些资源能够映射到Dubbo Admin中的某个领域模型的部分属性，比如[RuntimeInstance](https://github.com/apache/dubbo-admin/blob/develop/api/mesh/v1alpha1/rpc_instance.proto)。而组合资源则是由多个原子资源的属性组合而来，比如[Instance](https://github.com/apache/dubbo-admin/blob/develop/api/mesh/v1alpha1/instance.proto)就是由[RPCInstance](https://github.com/apache/dubbo-admin/blob/develop/api/mesh/v1alpha1/rpc_instance.proto)和[RuntimeInstance](https://github.com/apache/dubbo-admin/blob/develop/api/mesh/v1alpha1/rpc_instance.proto)组合而来。
 
-
+Dubbo Admin中的`Resource`从业务属性上来可以划分为原子资源和组合资源。原子资源对应的是discovery/engine侧watch到的资源，这些资源能够映射到Dubbo Admin中的某个领域模型的部分属性，比如[RuntimeInstance](https://github.com/apache/dubbo-admin/blob/develop/api/mesh/v1alpha1/rpc_instance.proto);而组合资源则是由多个原子资源的属性组合而来，比如[Instance](https://github.com/apache/dubbo-admin/blob/develop/api/mesh/v1alpha1/instance.proto)就是由[RPCInstance](https://github.com/apache/dubbo-admin/blob/develop/api/mesh/v1alpha1/rpc_instance.proto)和[RuntimeInstance](https://github.com/apache/dubbo-admin/blob/develop/api/mesh/v1alpha1/rpc_instance.proto)组合而来。
 
 # 核心模块
 Dubbo Admin中的模块通过[Component](https://github.com/apache/dubbo-admin/blob/develop/pkg/core/runtime/component.go)来进行定义，Component定义了一个标准模块需要有的属性和方法，一旦有了这些属性和方法，通过`runtime.RegisterComponent`就能够将Component注册到runtime中，从而在启动时能够以标准的运行方式在一个单独的协程中运行。
