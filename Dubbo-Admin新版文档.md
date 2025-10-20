@@ -31,7 +31,15 @@ Dubbo Admin中的`Resource`从业务属性上来可以划分为原子资源和�
 
 
 # 核心模块
-Dubbo 的核心模块包括 Discovery，Engine以及Store，这几个模块处于数据链路的最底层。这几个模块底层其实是由[client-go](https://github.com/kubernetes/client-go)构成的。
+Dubbo Admin中的模块通过[Component](https://github.com/apache/dubbo-admin/blob/develop/pkg/core/runtime/component.go)来进行定义，Component定义了一个标准模块需要有的属性和方法，一旦有了这些属性和方法，通过`runtime.RegisterComponent`就能够将Component注册到runtime中，从而在启动时能够以标准的运行方式在一个单独的协程中运行。
+
+Admin的核心模块包括如下几部分：EventBus，Store，Discovery，Engine。
+- EventBus：事件中转站。Admin中最常用的场景是当AResource发生变化时，发送一个AResource更新的事件，BResource需要根据AResource的更新进行联动更新。
+- Store: 持久化层。对Resource进行CURD操作。
+- Discovery：对注册中心（如zookeeper， nacos等）进行封装，监听注册中心的变化，将注册中心的事件转化成admin的领域模型，并持久化到store中。
+- Engine：对运行引擎（kubernetes， docker compose等）进行封装，监听运行引擎的变化，将运行引擎的事件转化成admin的领域模型，并持久化到store中。
+
+## List-Watch机制
 Discovery 和 Engine从本质上来说其实都是一个list-watch模型。不同的是，Discovery watch的数据源一般是注册中心如zk，nacos等，而Engine watch的一般是应用运行引擎如kubernetes，docker compose， vm等。kubernetes中提供了[client-go](https://github.com/kubernetes/client-go)来抽象并实现了list watch这个机制：
 <img width="1200" height="630" alt="image" src="https://github.com/user-attachments/assets/5eab35d8-2e51-4b65-b594-f6c3fb2bb64f" />
 
