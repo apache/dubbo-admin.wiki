@@ -11,12 +11,18 @@
 
 # 领域模型
 
-> PS: 如何定义/更新领域模型请看[开发者指南](https://github.com/apache/dubbo-admin/wiki/%E6%96%B0%E7%89%88Dubbo-Admin%E5%BC%80%E5%8F%91%E8%80%85%E6%8C%87%E5%8D%97#resource%E7%9A%84%E5%AE%9A%E4%B9%89%E5%92%8C%E6%9B%B4%E6%96%B0)
+
+
+## 领域模型定义
+在Dubbo Admin中，所有的领域模型均由proto来定义，经过一层包装后就成为了一种[`Resource`](https://github.com/apache/dubbo-admin/blob/develop/pkg/core/resource/model/resource.go)， Dubbo Admin中定义的`Resource`是符合Kubernetes Object标准的。
+以Instance为例，我们使用proto定义instance，然后使用[resourcegen](https://github.com/apache/dubbo-admin/tree/develop/scripts/resourcegen)将Instance作为spec嵌入到InstanceResource中：
+<img width="720" height="550" alt="image" src="https://github.com/user-attachments/assets/4ab95a4f-73c6-44e3-9bae-8a085813f706" />
+<img width="720" height="405" alt="image" src="https://github.com/user-attachments/assets/b0e4bfa5-5bf5-4ef4-9822-13869b4bd001" />
+
+> PS: 如何使用工具来更新/新增领域模型请看[开发者指南](https://github.com/apache/dubbo-admin/wiki/%E6%96%B0%E7%89%88Dubbo-Admin%E5%BC%80%E5%8F%91%E8%80%85%E6%8C%87%E5%8D%97#resource%E7%9A%84%E5%AE%9A%E4%B9%89%E5%92%8C%E6%9B%B4%E6%96%B0)
 
 ## 关键领域模型
-TBD
-在Dubbo Admin中，所有的领域模型均由proto来定义，经过一层包装后就成为了一种[`Resource`](https://github.com/apache/dubbo-admin/blob/develop/pkg/core/resource/model/resource.go)， Dubbo Admin中定义的`Resource`是符合Kubernetes Object标准的。
-
+![应用-实例-服务](TBD)
 
 ## 原子资源和组合资源
 Dubbo Admin中的`Resource`从业务属性上来可以划分为原子资源和组合资源。原子资源对应的是discovery/engine侧watch到的资源，这些资源能够映射到Dubbo Admin中的某个领域模型的部分属性，比如[RuntimeInstance](https://github.com/apache/dubbo-admin/blob/develop/api/mesh/v1alpha1/rpc_instance.proto)；而组合资源则是由多个原子资源的属性组合而来，比如[Instance](https://github.com/apache/dubbo-admin/blob/develop/api/mesh/v1alpha1/instance.proto)就是由[RPCInstance](https://github.com/apache/dubbo-admin/blob/develop/api/mesh/v1alpha1/rpc_instance.proto)和[RuntimeInstance](https://github.com/apache/dubbo-admin/blob/develop/api/mesh/v1alpha1/rpc_instance.proto)组合而来。
