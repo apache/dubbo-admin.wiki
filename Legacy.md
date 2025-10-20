@@ -59,3 +59,35 @@
 
 #### 配置读取
 * 2.6版本的服务，从注册中心上读取，2.7版本的服务， 从配置的数据源读取和原来的注册中心读取
+
+# Dubbo admin configuration
+## English version
+configurations in `application.properties`  
+* admin.config-center
+  * recommanded, the address of configuration center: `admin.config-center="zookeeper://127.0.0.1:2181`
+  * the address of registry center and metadata center need to be configured in configuration center
+  * zookeeper  
+    * path: `/dubbo/config/dubbo/dubbo.properties`
+    * content: 
+    ```properties
+    dubbo.registry.address=zookeeper://127.0.0.1:2181
+    dubbo.metadata-report.address=zookeeper://127.0.0.1:2181
+    ```
+ * admin.registry.address
+   * not recommanded, the address of registry center: `admin.registry.address="zookeeper://127.0.0.1:2181"`
+   * if this configuration is applied instead of `dubbo.configcenter`,  both registry and configuration centers will use the above address in Dubbo Admin, in which case the metadata center will not be actived. Thus, some features, like the service test, are not available anymore.
+
+## 中文版
+application.properties配置项说明
+
+admin.config-center
+推荐使用，配置中心地址，比如admin.config-center="zookeeper://127.0.0.1:2181"
+需要在配置中心中，配置注册中心和元数据中心地址配置格式如下：
+zookeeper
+path: /dubbo/config/dubbo/dubbo.properties
+content:
+dubbo.registry.address=zookeeper://127.0.0.1:2181
+dubbo.metadata-report.address=zookeeper://127.0.0.1:2181
+admin.registry.address
+不推荐使用，老版本的配置中心地址，比如：admin.registry.address="zookeeper://127.0.0.1:2181"
+如使用该配置，Dubbo Admin会将其作为注册中心和配置中心使用，元数据中心将无法使用，会影响服务测试等功能。
