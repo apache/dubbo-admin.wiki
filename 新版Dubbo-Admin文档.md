@@ -1,16 +1,16 @@
 # 整体架构
-<img alt="image" src="https://github.com/user-attachments/assets/9ab62c81-7fcd-48fa-bf27-1fb029c44b7e" />
+<img alt="image" src="https://github.com/user-attachments/assets/164949b4-93ec-4b41-bba1-3247681a292d" />
 
 * Domain Model：Dubbo的领域模型，分为Application（应用），Service（服务），Instance（实例）以及ConditionRule等流量规则。
-* Handler&Service，符合Gin标准的web handler和service层
+* Console，符合Gin标准的web handler和service
 * Manager：从上层来看：屏蔽数据存储层的差异，提供统一的CURD接口；对下层：读写分离，可以对多个store进行路由
+* Cache: 具有业务属性的缓存。
 * Discovery：数据源的一部分，定位为RPC服务发现组件（即注册中心），可以获取RPC的相关信息，如Zookeeper，Nacos
 * Engine：数据源的一部分，定位为实例的运行基础设施，可以获取实例相关的运行信息，如Kubernetes，Docker
 * Store：key-value类型的数据存储，为每种Domain Model提供持久化的能力
-* Index：索引，为上层提供每种资源的索引
+* Indexer：索引，为上层提供不同资源的索引
 
 # 领域模型
-
 
 
 ## 领域模型定义
