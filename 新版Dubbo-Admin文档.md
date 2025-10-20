@@ -48,6 +48,6 @@ Discovery 和 Engine从本质上来说其实都是一个list-watch模型。不�
 * Indexer：内存索引&存储代理，依托KeyFunc维护索引，调用store的方法后需要更新索引
 * Store: 存储层，key-value类型的存储结构，client-go中已有memory实现
 
-我们可以将admin中的一些组件映射到上面这张图，Indexer和Store和上图中的组件的定位一模一样，从接口上来说，基本可以复用。而Discovery和Engine从定位上则包含了Reflector，Queue，Informer这几个组件，即包含了从指定数据源进行ListWatch，队列缓冲，事件分发，再调用Indexer完成持久化这一过程
+我们可以将admin中的一些组件映射到上面这张图，Indexer和Store和上图中的组件的定位一模一样，从接口上来说，基本可以复用。而Discovery和Engine从定位上则包含了Reflector，Queue，Informer这几个组件，即包含了从指定数据源进行ListWatch，队列缓冲，事件分发，再调用Indexer完成持久化这一过程。因此Discovery和Engine的大框架就完全复用client-go中的Infomer。
 
 
