@@ -3,7 +3,9 @@
 ## Run in local
 ### Goland(Recommend)
 新增一个go build configuration，配置如下：
-<img alt="image" src="https://github.com/user-attachments/assets/fc00d706-eec0-4112-958b-8dcbc369d2e8" />
+
+<img width="600" height="400" alt="image" src="https://github.com/user-attachments/assets/fc00d706-eec0-4112-958b-8dcbc369d2e8" />
+
 ### Command
 
 ```bash
@@ -13,9 +15,12 @@ go run app/dubbo-admin/main.go run --log-level=debug -c app/dubbo-admin/dubbo-ad
 ## Goland import配置
 为了统一import的风格，使用goland的开发者可以参照以下说明进行设置：
 1. 打开设置，找到Go > Imports
+
 <img width="600" height="400" alt="image" src="https://github.com/user-attachments/assets/35f84e26-0c74-4511-bf29-75729855758a" />
+
 2. Editor > Code Style > Go，勾选如下选项
-<img width="2104" height="1438" alt="image" src="https://github.com/user-attachments/assets/1fbc7ed7-e13f-45a5-b250-1af476a350ae" />
+
+<img width="600" height="400" alt="image" src="https://github.com/user-attachments/assets/1fbc7ed7-e13f-45a5-b250-1af476a350ae" />
 
 使用其他IDE的开发者可以参考Goland的配置进行自定义。
 
