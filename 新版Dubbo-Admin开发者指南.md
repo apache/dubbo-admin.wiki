@@ -10,6 +10,15 @@
 go run app/dubbo-admin/main.go run --log-level=debug -c app/dubbo-admin/dubbo-admin.yaml
 ```
 
+## Goland import配置
+为了统一import的风格，使用goland的开发者可以参照以下说明进行设置：
+1. 打开设置，找到Go > Imports
+<img width="600" height="400" alt="image" src="https://github.com/user-attachments/assets/35f84e26-0c74-4511-bf29-75729855758a" />
+2. Editor > Code Style > Go，勾选如下选项
+<img width="2104" height="1438" alt="image" src="https://github.com/user-attachments/assets/1fbc7ed7-e13f-45a5-b250-1af476a350ae" />
+
+使用其他IDE的开发者可以参考Goland的配置进行自定义。
+
 ## Resource的定义和更新
 1. 在[api](https://github.com/apache/dubbo-admin/tree/develop/api/mesh/v1alpha1)下定义/更新proto
 2. 使用[protoc](https://protobuf.dev/installation/)生成对应的pb.go文件
