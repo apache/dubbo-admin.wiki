@@ -1,4 +1,4 @@
-# Console后端
+# 后端
 
 ## Run in local
 ### Goland(Recommend)
@@ -40,4 +40,4 @@ go run scripts/resourcegen/gen.go -package mesh -output /root/go-projects/dubbo-
 
 
 
-# Console前端
+# 前端
