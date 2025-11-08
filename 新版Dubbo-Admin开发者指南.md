@@ -37,7 +37,7 @@ protoc -I. --go_out=. --go_opt=module=github.com/apache/dubbo-admin api/mesh/v1a
 go run scripts/resourcegen/gen.go -package mesh -output /root/go-projects/dubbo-admin/pkg/core/resource/apis/mesh/v1alpha1/
 ```
 
-## Error处理
+## Error Handle
 ### Error定义
 golang内置的error接口只有一个Error方法，返回一个string类型的错误信息，在admin前端上，时常会把整个错误返回回去，且不带额外的标识，因此我们需要统一[error的定义]()，
 ```golang
