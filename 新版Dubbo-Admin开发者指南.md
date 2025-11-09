@@ -53,8 +53,8 @@ type Error interface {
 其中Code()返回的是一个错误码的“枚举”，我们在new/wrap一个error时都应该使用这个Error，便于上层处理/展示错误信息
 ### Error处理
 对于一个异常情况，我们需要new一个error时，请使用errors.New()/fmt.ErrorOf()来new一个error。注意，这里的errors不是github.com/pkg/errors，而是golang内置的errors包！
-对于三方抛出来的error，我们都应该使用fmt.ErrorOf("%w", err)来包装一下，并给其指定一个ErrorCode。
-对于二方抛出来的error，这个时候需要视情况使用fmt.ErrorOf，一般情况下我们可以打一个错误日志来追踪一下报错路径。
+对于三方包抛出来的error，我们都应该使用fmt.ErrorOf("%w", err)来包装一下，并给其指定一个ErrorCode。
+对于我们自己代码抛出来的error，这个时候需要视情况使用fmt.ErrorOf，一般情况下我们可以打一个错误日志来追踪一下报错路径。
 ### ErrorCode定义
 ErrorCode定义可以宽泛可以精细，大部分情况下我们使用一个宽泛的Error即可。比如Store层面的error，我们可以统一定义一个`StoreError`，在message层面体现出差异。少部分情况下是需要精细一些的，比如前端依赖一个特定的ErrorCode来执行一段逻辑，这时候就需要单独定义一个ErrorCode
 # 前端
