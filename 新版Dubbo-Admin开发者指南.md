@@ -9,7 +9,7 @@
 ### Command
 
 ```bash
-go run app/dubbo-admin/main.go run --log-level=debug -c app/dubbo-admin/dubbo-admin.yaml
+go run app/dubbo-admin/main.go run -c app/dubbo-admin/dubbo-admin.yaml
 ```
 
 ## Goland import配置
