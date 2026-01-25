@@ -43,6 +43,7 @@ Admin的核心模块包括如下几部分：EventBus，Store，Discovery，Engin
 - Store: 持久化层。对Resource进行CURD操作。
 - Discovery：对注册中心（如zookeeper， nacos等）进行封装，监听注册中心的变化，将注册中心的事件转化成admin的领域模型，并持久化到store中。
 - Engine：对运行引擎（kubernetes， docker compose等）进行封装，监听运行引擎的变化，将运行引擎的事件转化成admin的领域模型，并持久化到store中。
+- Console：与前端控制台打交道的web层，可细分为handler和service。
 
 ## List-Watch机制
 Discovery 和 Engine从本质上来说其实都是一个list-watch模型。不同的是，Discovery watch的数据源一般是注册中心如zk，nacos等，而Engine watch的一般是应用运行引擎如kubernetes，docker compose， vm等。kubernetes中提供了[client-go](https://github.com/kubernetes/client-go)来抽象并实现了list watch这个机制：
