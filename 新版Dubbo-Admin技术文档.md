@@ -12,7 +12,6 @@
 
 # 领域模型
 
-
 ## 领域模型定义
 在Dubbo Admin中，所有的领域模型均由proto来定义，经过一层包装后就成为了一种[`Resource`](https://github.com/apache/dubbo-admin/blob/develop/pkg/core/resource/model/resource.go)， Dubbo Admin中定义的`Resource`是符合Kubernetes Object标准的。
 以Instance为例，我们使用proto定义instance，然后使用[resourcegen](https://github.com/apache/dubbo-admin/tree/develop/scripts/resourcegen)将Instance作为spec嵌入到InstanceResource中：
@@ -34,6 +33,21 @@ Dubbo Admin中的`Resource`从业务属性上来可以划分为原子资源和�
 1. 在查询时，根据一个key查询多个原子资源，然后再合并为组合资源，返回给前端。这种方式的优点是组合资源不占用存储，缺点也显而易见，查询时会相当复杂。
 2. 在原子资源落库后，通过EventBus来异步（这里的异步指的是和查询流程异步）更新组合资源，前端查询时直接查组合资源即可。这种方式就是查询的时候会非常简洁，效率也很高，缺点就是异步事件流是一环套一环的，数据之间的级联更新往往debug困难。
 考虑到用户体验，目前admin的【原子资源合并为组合资源】的绝大部分场景采用的还是第二种方案。开发者们在面对组合资源时，先考虑查询时是否复杂，如果查询复杂，则采用异步的方案，如果在查询的过程中合并比较简单，则可以考虑第一种方案。
+
+## 资源的更新链路
+### For zookeeper
+图例：
+<img alt="PixPin_2026-01-25_17-53-48" src="https://github.com/user-attachments/assets/f3a6f09c-6196-4ec1-9b9e-f881f7c791b8" />
+
+路由规则的异步更新链路：
+<img alt="PixPin_2026-01-25_17-54-25" src="https://github.com/user-attachments/assets/a32d0041-2e54-4570-94b8-d5647dfd53ff" />
+
+metadata的异步更新链路：
+<img alt="PixPin_2026-01-25_17-54-44" src="https://github.com/user-attachments/assets/55377b09-3feb-4620-9050-ba79817bd479" />
+
+rpc instance的异步更新链路：
+<img alt="PixPin_2026-01-25_17-55-00" src="https://github.com/user-attachments/assets/d59c0d16-fed8-4a59-bc4e-d147e3aea96b" />
+
 
 # 核心模块
 Dubbo Admin中的模块通过[Component](https://github.com/apache/dubbo-admin/blob/develop/pkg/core/runtime/component.go)来进行定义，Component定义了一个标准模块需要有的属性和方法，一旦有了这些属性和方法，通过`runtime.RegisterComponent`就能够将Component注册到runtime中，从而在启动时能够以标准的运行方式在一个单独的协程中运行。
