@@ -2,6 +2,8 @@
 
 ## Run in local
 ### Goland(Recommend)
+> 需要按照
+
 新增一个go build configuration，配置如下：
 
 <img width="600" height="400" alt="image" src="https://github.com/user-attachments/assets/fc00d706-eec0-4112-958b-8dcbc369d2e8" />
