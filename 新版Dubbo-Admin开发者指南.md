@@ -1,8 +1,9 @@
 # 后端
 
 ## Run in local
+> 需要先按照[打包步骤](https://github.com/apache/dubbo-admin/wiki/%E6%96%B0%E7%89%88Dubbo-Admin%E5%BC%80%E5%8F%91%E8%80%85%E6%8C%87%E5%8D%97#%E6%89%93%E5%8C%85)把前端打好包
+
 ### Goland(Recommend)
-> 需要按照
 
 新增一个go build configuration，配置如下：
 
