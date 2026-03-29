@@ -59,3 +59,25 @@ type Error interface {
 ### ErrorCode定义
 ErrorCode定义可以宽泛可以精细，大部分情况下我们使用一个宽泛的Error即可。比如Store层面的error，我们可以统一定义一个`StoreError`，在message层面体现出差异。少部分情况下是需要精细一些的，比如前端依赖一个特定的ErrorCode来执行一段逻辑，这时候就需要单独定义一个ErrorCode
 # 前端
+## Run in local
+1. 下载依赖
+```bash
+yarn install
+```
+2. 本地启动
+```bash
+yarn dev
+```
+3. 访问http://localhost:8881/admin
+
+
+## 打包
+1. 打成dist包
+```bash
+yarn build
+```
+2. 整个dist目录复制到app/dubbo-ui下
+```bash
+cp -r ui-vue3/dist app/dubbo-ui/
+```
+
